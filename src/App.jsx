@@ -9,6 +9,7 @@ import NavBar from "./Components/NavBar";
 import Footer from "./Components/Footer";
 import Education from "./Components/Education";
 import { ChakraProvider } from "@chakra-ui/react";
+import Achievements from "./Components/Achievements";
 
 function App() {
   return (
@@ -44,6 +45,10 @@ const appRouter = createBrowserRouter([
       {
         path: "/education",
         element: <Education />,
+      },
+      {
+        path: "/achievements",
+        element: <Achievements />
       },
     ],
     errorElement: <Error />,

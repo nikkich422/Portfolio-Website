@@ -40,6 +40,11 @@ const NavBar = () => {
               Projects
             </li>
           </Link>
+          <Link to="achievements">
+            <li className="text-2xl hover:bg-white p-3 cursor-pointer">
+              Achievements
+            </li>
+          </Link>
           <Link to="contact">
             <li className="text-2xl hover:bg-white p-3 cursor-pointer">
               Contact Me
