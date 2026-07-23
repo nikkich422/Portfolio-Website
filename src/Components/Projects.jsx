@@ -641,7 +641,8 @@ const Projects = () => {
             <h1 className="text-center text-2xl text-blue-950 font-bold m-3">
               {pr.title}
             </h1>
-            <div className="flex justify-center gap-6">
+            <p className="mb-3 text-gray-600 text-center">{pr.description}</p>
+            <div className="flex justify-center">
               <a href={pr.live} target="__blank">
                 <button className="p-1 px-3 font-semibold bg-red-700 text-white hover:border border-red-700 border-[1px] hover:bg-gray-50 hover:text-red-700 rounded-lg m-2">
                   Live
