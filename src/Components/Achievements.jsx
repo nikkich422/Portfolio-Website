@@ -1,21 +1,51 @@
-import React from "react";
 import AchievementCard from "./AchievementCard";
-import { AchievementData } from "../Utils/AchievementData";
+import SectionHeader from "./SectionHeader";
+import { AchievementData, achievementHighlights } from "../Utils/AchievementData";
+import { StaggerGroup, StaggerItem } from "./MotionPrimitives";
 
 const Achievements = () => {
   return (
-    <section id="achievements">
-      <h1 className="text-center font-semibold text-blue-900 text-3xl md:text-5xl mb-10">
-        Coding Profiles & Achievements
-      </h1>
+    <section
+      id="achievements"
+      className="border-b border-[#E4E0D8] bg-[#FFFFFF] py-16 sm:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <SectionHeader
+          index="05 / Achievements"
+          title="DSA Milestones & Coding Profiles"
+          description="Algorithmic problem-solving track record paired with measurable production speedups."
+        />
 
-      <div className="flex flex-col gap-8">
-        {AchievementData.map((achievement, index) => (
-          <AchievementCard
-            key={`${achievement.platform}-${index}`}
-            achievement={achievement}
-          />
-        ))}
+        {/* Typographic Stat Strip */}
+        <StaggerGroup
+          className="grid grid-cols-1 gap-6 border-y border-[#18181B] py-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8"
+          stagger={0.05}
+        >
+          {achievementHighlights.map((item) => (
+            <StaggerItem key={item.title}>
+              <div>
+                <p className="font-serif text-4xl font-normal text-[#18181B]">
+                  {item.value}
+                </p>
+                <p className="mt-2 text-sm font-semibold text-[#18181B]">
+                  {item.title}
+                </p>
+                <p className="mt-0.5 text-xs leading-relaxed text-[#71717A]">
+                  {item.subtitle}
+                </p>
+              </div>
+            </StaggerItem>
+          ))}
+        </StaggerGroup>
+
+        {/* Coding Profile Directory */}
+        <StaggerGroup className="mt-4 divide-y divide-[#E4E0D8]" stagger={0.06}>
+          {AchievementData.map((achievement) => (
+            <StaggerItem key={achievement.platform}>
+              <AchievementCard achievement={achievement} />
+            </StaggerItem>
+          ))}
+        </StaggerGroup>
       </div>
     </section>
   );

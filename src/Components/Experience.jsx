@@ -1,29 +1,28 @@
-import React from "react";
 import ExperienceCard from "./ExperienceCard";
+import SectionHeader from "./SectionHeader";
 import { experienceData } from "../Utils/ExperienceData";
 
 const Experience = () => {
   return (
-    <section id="experience" className="py-10">
-      {/* Header */}
-      <div className="w-full flex flex-col items-center justify-center mb-16">
-        <h1 className="font-semibold text-5xl md:text-7xl text-blue-900">
-          Experience
-        </h1>
+    <section
+      id="experience"
+      className="border-b border-[#E4E0D8] bg-[#F3F0EA] py-16 sm:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <SectionHeader
+          index="02 / Experience"
+          title="Production Engineering at OSWAL"
+          description="Owning full-stack MERN features from requirement analysis through query tuning, deployment, and production debugging."
+        />
 
-        <h2 className="font-semibold md:text-3xl text-2xl text-blue-900 mt-4">
-          Work Experience
-        </h2>
-      </div>
-
-      {/* Cards */}
-      <div className="flex flex-col gap-8">
-        {experienceData.map((experience, index) => (
-          <ExperienceCard
-            key={`${experience.company}-${index}`}
-            experience={experience}
-          />
-        ))}
+        <div className="space-y-10">
+          {experienceData.map((experience, index) => (
+            <ExperienceCard
+              key={`${experience.company}-${index}`}
+              experience={experience}
+            />
+          ))}
+        </div>
       </div>
     </section>
   );
